@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lista</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9; 
+            padding-top: 20px; 
+        }
+
+        .page-title-image {
+            display: block; 
+            margin: 0 auto; 
+            margin-bottom: 30px; 
+            width: 350px; 
+        }
+
+        .list-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 650px; 
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #007bff;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .game-item {
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            padding: 15px;
+            border-bottom: 1px solid #eee; 
+            text-align: left; 
+        }
+        
+        .game-item:last-of-type {
+            border-bottom: none; 
+        }
+        
+        .game-item:hover {
+            background-color: #f8f8f8; 
+            border-radius: 4px;
+        }
+
+        .game-item img {
+            width: 100px; 
+            height: 140px;
+            object-fit: cover; 
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .game-name {
+            flex-grow: 1; 
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .remove-form button {
+            background-color: #dc3545; 
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .remove-form button:hover {
+            background-color: #c82333;
+        }
+        
+
+        .empty-list {
+            padding: 40px;
+            color: #6c757d;
+            font-size: 1.1em;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .nav-link {
+            display: block; 
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            font-size: 30px;
+            
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            
+            text-decoration: underline;
+        }
+
+        .logout-link {
+            color: #dc3545; 
+        }
+
+        .logout-link:hover {
+            color: #bd2130;
+        }
+    </style>
+    
+</head>
+<body>
+    <img src="{{ url_for('static', filename='titulo.png') }}" 
+        alt="MY GAME LIST" 
+        class="page-title-image">
+
+    <div class="list-container">
+        <h2>JOGAR DEPOIS</h2>
+
+        {% if jogos %}
+            {% for jogo in jogos %}
+                <div class="game-item">
+                    <img src="{{ jogo.imagem }}" alt="Capa do Jogo">
+                    
+                    <span class="game-name">{{ jogo.nome }}</span>
+                    
+                    <form action="/remove" method="POST" class="remove-form">
+                        <input type="hidden" name="jogo_id" value="{{ jogo.id }}">
+                        <button type="submit">Remover</button>
+                    </form>
+                    </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-list">Nenhum jogo na lista.</p>
+        {% endif %}
+        
+    </div>
+
+    <a href="/home" class="nav-link">VOLTAR</a>
+    <a href="/logout" class="nav-link logout-link">SAIR</a>
+
+</body>
+</html>

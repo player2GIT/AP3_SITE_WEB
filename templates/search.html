@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pesquisa</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            display: block; 
+            padding: 20px;
+        }
+        
+        .page-title-image {
+            display: block; 
+            margin: 0 auto; 
+            margin-bottom: 30px; 
+            width: 350px; 
+        }
+
+        .results-container {
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 30px;
+        }
+        
+        .game-item {
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            padding: 15px;
+            border-bottom: 1px solid #eee; 
+            transition: background-color 0.3s ease;
+        }
+        
+        .game-item:last-child {
+            border-bottom: none;
+        }
+        
+        .game-item:hover {
+            background-color: #f0f8ff; 
+        }
+
+        .game-info {
+            flex-grow: 1; 
+            font-size: 1.1em;
+        }
+
+        img {
+            border-radius: 4px;
+            object-fit: cover;
+        }
+        
+        .game-item img {
+            width: 150px; 
+            height: auto;
+        }
+
+
+        button[type="submit"] {
+            background-color: #28a745; 
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+            white-space: nowrap; 
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1e7e34;
+        }
+        
+        .back-link {
+            font-size: 35px;
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .no-image-placeholder {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e9ecef;
+            color: #6c757d;
+            border-radius: 4px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+    </style>
+    
+</head>
+<body>
+    <img src="{{ url_for('static', filename='titulo.png') }}" 
+        alt="MY GAME LIST" 
+        class="page-title-image">
+
+    <div class="results-container">
+        <h2>⬇ JOGOS ENCONTRADOS ⬇</h2>
+
+        {% for jogo in jogos %}
+            <div class="game-item">
+                
+                {% if jogo.imagem %}
+                    <img src="{{ jogo.imagem }}" alt="Capa do Jogo">
+                {% else %}
+                    <div class="no-image-placeholder">
+                        <p>[Sem imagem]</p>
+                    </div>
+                {% endif %}
+                
+                <div class="game-info">
+                    <strong>{{ jogo.nome }}</strong>
+                </div>
+
+                <form action="/add" method="POST">
+                    <input type="hidden" name="nome" value="{{ jogo.nome }}">
+                    <input type="hidden" name="imagem" value="{{ jogo.imagem }}">
+                    <button type="submit">Jogar Depois</button>
+                </form>
+            </div>
+        {% endfor %}
+        
+    </div>
+    
+    <a href="/home" class="back-link">VOLTAR</a>
+
+</body>
+</html>

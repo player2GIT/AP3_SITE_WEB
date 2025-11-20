@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9; 
+        }
+
+        .home-container {
+            background-color: #ffffff;
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); 
+            width: 100%;
+            max-width: 450px; 
+            text-align: center;
+        }
+        
+        h2 {
+            color: #007bff;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            gap: 10px; 
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1; 
+            padding: 14px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745; 
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+            white-space: nowrap; 
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1e7e34;
+        }
+
+        .nav-link {
+            display: block; 
+            color: #007bff;
+            text-decoration: none;
+            margin: 10px 0;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .logout-link {
+            color: #dc3545; 
+            margin-top: 20px;
+            font-size: 1em;
+        }
+
+        .logout-link:hover {
+            color: #bd2130;
+        }
+    </style>
+    
+</head>
+<body>
+    <img src="{{ url_for('static', filename='titulo.png') }}" 
+        alt="MY GAME LIST" 
+        style="position: absolute; top: 40px; width: 350px; left: 50%; transform: translateX(-50%);">
+    
+    <div class="home-container">
+        <h2>PESQUISAR JOGOS</h2>
+
+        <form action="/search" method="POST">
+            <input type="text" name="nome" placeholder="Nome do jogo">
+            <button type="submit">Pesquisar</button>
+        </form>
+
+        <a href="/lista" class="nav-link">Jogar Depois</a>
+
+        <a href="/logout" class="nav-link logout-link">Sair</a>
+    </div>
+
+</body>
+</html>
